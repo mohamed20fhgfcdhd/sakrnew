@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>صقر اكسبريس | تسجيل العملاء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #1a2639 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            color: #fbbf24;
+            margin-left: 10px;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 25px;
+        }
+        
+        .section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e3a8a;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section-title i {
+            color: #3b82f6;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        @media (min-width: 640px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        label i {
+            color: #3b82f6;
+            width: 20px;
+        }
+        
+        .required:after {
+            content: " *";
+            color: #ef4444;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        @media (min-width: 640px) {
+            .options-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .option-item {
+            position: relative;
+        }
+        
+        .option-item input[type="checkbox"],
+        .option-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .option-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 10px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .option-label i {
+            font-size: 1.5rem;
+            color: #3b82f6;
+        }
+        
+        .option-item input:checked + .option-label {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* تفاصيل طرق الدفع */
+        .payment-details {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #3b82f6;
+            display: none;
+        }
+        
+        .payment-details.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .payment-details .title {
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .payment-details .title i {
+            color: #3b82f6;
+        }
+        
+        .wallet-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .wallet-option {
+            position: relative;
+        }
+        
+        .wallet-option input {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .wallet-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .wallet-option input:checked + label {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            color: white;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            margin: 20px 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn i {
+            font-size: 1.2rem;
+        }
+        
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 20px;
+        }
+        
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-crown"></i> SAKR EXPRESS
+            </div>
+            <div class="tagline">
+                <i class="fas fa-truck"></i> شحن سريع وآمن لجميع محافظات مصر
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <!-- رسالة النجاح -->
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle"></i> تم إرسال البيانات بنجاح!
+            </div>
+            
+            <!-- نموذج التسجيل -->
+            <form id="registrationForm" onsubmit="sendToWhatsApp(event)">
+                <!-- المعلومات الأساسية -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-user"></i>
+                        المعلومات الأساسية
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-user"></i> الاسم الكامل</label>
+                            <input type="text" id="fullName" required placeholder="مثال: أحمد محمد عبدالله">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-store"></i> اسم البيزنس</label>
+                            <input type="text" id="businessName" required placeholder="اسم النشاط التجاري">
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-phone"></i> رقم الهاتف 1</label>
+                            <input type="tel" id="phone1" required placeholder="01xxxxxxxxx">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-phone-alt"></i> رقم الهاتف 2</label>
+                            <input type="tel" id="phone2" placeholder="اختياري">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- العنوان -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        العنوان
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-city"></i> المحافظة</label>
+                            <input type="text" id="governorate" required placeholder="مثال: القاهرة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required"><i class="fas fa-map-pin"></i> المنطقة</label>
+                            <input type="text" id="district" required placeholder="مثال: مدينة نصر">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required"><i class="fas fa-home"></i> العنوان بالتفصيل</label>
+                        <textarea id="address" required placeholder="الشارع - العمارة - الشقة"></textarea>
+                    </div>
+                </div>
+                
+                <!-- نوع الشحنات -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-boxes"></i>
+                        نوع الشحنات (اختيار متعدد)
+                    </div>
+                    
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <input type="checkbox" id="clothing" value="ملابس">
+                            <label for="clothing" class="option-label">
+                                <i class="fas fa-tshirt"></i>
+                                <span>ملابس</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="electronics" value="إلكترونيات">
+                            <label for="electronics" class="option-label">
+                                <i class="fas fa-laptop"></i>
+                                <span>إلكترونيات</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="supplements" value="مكملات غذائية">
+                            <label for="supplements" class="option-label">
+                                <i class="fas fa-pills"></i>
+                                <span>مكملات</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="beauty" value="مستحضرات تجميل">
+                            <label for="beauty" class="option-label">
+                                <i class="fas fa-spa"></i>
+                                <span>تجميل</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="books" value="كتب">
+                            <label for="books" class="option-label">
+                                <i class="fas fa-book"></i>
+                                <span>كتب</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="toys" value="ألعاب">
+                            <label for="toys" class="option-label">
+                                <i class="fas fa-gamepad"></i>
+                                <span>ألعاب</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="food" value="مواد غذائية">
+                            <label for="food" class="option-label">
+                                <i class="fas fa-utensils"></i>
+                                <span>مواد غذائية</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="checkbox" id="otherType" value="أخرى">
+                            <label for="otherType" class="option-label">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>أخرى</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- متوسط الشحنات -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        متوسط الشحنات الشهرية
+                    </div>
+                    
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <input type="radio" name="shipments" id="s1" value="20-50">
+                            <label for="s1" class="option-label">20-50</label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="shipments" id="s2" value="51-400">
+                            <label for="s2" class="option-label">51-400</label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="shipments" id="s3" value="401-1000">
+                            <label for="s3" class="option-label">401-1000</label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="shipments" id="s4" value="أكثر من 1000">
+                            <label for="s4" class="option-label">+1000</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طريقة التحصيل -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-coins"></i>
+                        طريقة التحصيل
+                    </div>
+                    
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <input type="radio" name="payment" id="wallet" value="محفظة الكترونية" onclick="showPaymentDetails('wallet')">
+                            <label for="wallet" class="option-label">
+                                <i class="fas fa-wallet"></i>
+                                <span>محفظة</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="payment" id="bank" value="حساب بنكي" onclick="showPaymentDetails('bank')">
+                            <label for="bank" class="option-label">
+                                <i class="fas fa-university"></i>
+                                <span>بنك</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="payment" id="instapay" value="انستا باي" onclick="showPaymentDetails('instapay')">
+                            <label for="instapay" class="option-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>انستا باي</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- تفاصيل المحفظة الإلكترونية -->
+                    <div id="walletDetails" class="payment-details">
+                        <div class="title">
+                            <i class="fas fa-wallet"></i>
+                            بيانات المحفظة الإلكترونية
+                        </div>
+                        
+                        <div class="wallet-options">
+                            <div class="wallet-option">
+                                <input type="radio" name="walletType" id="vodafone" value="فودافون كاش">
+                                <label for="vodafone">فودافون كاش</label>
+                            </div>
+                            <div class="wallet-option">
+                                <input type="radio" name="walletType" id="orange" value="اورانج كاش">
+                                <label for="orange">اورانج كاش</label>
+                            </div>
+                            <div class="wallet-option">
+                                <input type="radio" name="walletType" id="etisalat" value="اتصالات كاش">
+                                <label for="etisalat">اتصالات كاش</label>
+                            </div>
+                            <div class="wallet-option">
+                                <input type="radio" name="walletType" id="we" value="وي كاش">
+                                <label for="we">وي كاش</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-hashtag"></i> رقم المحفظة</label>
+                            <input type="text" id="walletNumber" placeholder="ادخل رقم المحفظة">
+                        </div>
+                    </div>
+                    
+                    <!-- تفاصيل الحساب البنكي -->
+                    <div id="bankDetails" class="payment-details">
+                        <div class="title">
+                            <i class="fas fa-university"></i>
+                            بيانات الحساب البنكي
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-landmark"></i> اسم البنك</label>
+                            <input type="text" id="bankName" placeholder="اسم البنك">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-file-invoice"></i> رقم الحساب</label>
+                            <input type="text" id="accountNumber" placeholder="رقم الحساب">
+                        </div>
+                    </div>
+                    
+                    <!-- تفاصيل انستا باي -->
+                    <div id="instapayDetails" class="payment-details">
+                        <div class="title">
+                            <i class="fas fa-mobile-alt"></i>
+                            بيانات انستا باي
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> الاسم</label>
+                            <input type="text" id="instapayName" placeholder="الاسم المسجل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                            <input type="tel" id="instapayPhone" placeholder="رقم الهاتف">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- كيف عرفت عنا؟ -->
+                <div class="section">
+                    <div class="section-title">
+                        <i class="fas fa-bullhorn"></i>
+                        كيف عرفت عن صقر اكسبريس؟
+                    </div>
+                    
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <input type="radio" name="heardAbout" id="social" value="وسائل التواصل">
+                            <label for="social" class="option-label">
+                                <i class="fas fa-share-alt"></i>
+                                <span>تواصل اجتماعي</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="heardAbout" id="google" value="جوجل">
+                            <label for="google" class="option-label">
+                                <i class="fab fa-google"></i>
+                                <span>جوجل</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="heardAbout" id="friend" value="صديق">
+                            <label for="friend" class="option-label">
+                                <i class="fas fa-user-friends"></i>
+                                <span>صديق</span>
+                            </label>
+                        </div>
+                        
+                        <div class="option-item">
+                            <input type="radio" name="heardAbout" id="otherSource" value="آخر">
+                            <label for="otherSource" class="option-label">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>آخر</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- زر الإرسال -->
+                <button type="submit" class="btn">
+                    <i class="fab fa-whatsapp"></i> إرسال عبر واتساب
+                </button>
+            </form>
+            
+            <!-- روابط التواصل -->
+            <div class="footer">
+                <a href="https://wa.me/201030963168" target="_blank">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i> واتساب
+                </a>
+                |
+                <a href="https://sakrxpress.store/sakr" target="_blank">
+                    <i class="fas fa-globe" style="color: #3b82f6;"></i> موقعنا
+                </a>
+                <br>
+                <small style="color: #94a3b8;">تطوير Flerax - 01029847057</small>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // دالة إظهار تفاصيل طريقة الدفع
+        function showPaymentDetails(type) {
+            // إخفاء كل التفاصيل أولاً
+            document.getElementById('walletDetails').classList.remove('show');
+            document.getElementById('bankDetails').classList.remove('show');
+            document.getElementById('instapayDetails').classList.remove('show');
+            
+            // إظهار التفاصيل المطلوبة
+            if (type === 'wallet') {
+                document.getElementById('walletDetails').classList.add('show');
+            } else if (type === 'bank') {
+                document.getElementById('bankDetails').classList.add('show');
+            } else if (type === 'instapay') {
+                document.getElementById('instapayDetails').classList.add('show');
+            }
+        }
+        
+        // دالة إرسال البيانات إلى واتساب
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            // التحقق من الحقول الأساسية
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone1 = document.getElementById('phone1').value.trim();
+            const businessName = document.getElementById('businessName').value.trim();
+            const governorate = document.getElementById('governorate').value.trim();
+            const district = document.getElementById('district').value.trim();
+            const address = document.getElementById('address').value.trim();
+            
+            if (!fullName || !phone1 || !businessName || !governorate || !district || !address) {
+                alert('❌ من فضلك املأ جميع الحقول الأساسية');
+                return;
+            }
+            
+            // التحقق من اختيار طريقة التحصيل
+            const paymentMethod = document.querySelector('input[name="payment"]:checked');
+            if (!paymentMethod) {
+                alert('❌ من فضلك اختر طريقة التحصيل');
+                return;
+            }
+            
+            // التحقق من تفاصيل طريقة التحصيل حسب النوع
+            if (paymentMethod.value === 'محفظة الكترونية') {
+                const walletType = document.querySelector('input[name="walletType"]:checked');
+                const walletNumber = document.getElementById('walletNumber').value.trim();
+                
+                if (!walletType) {
+                    alert('❌ من فضلك اختر نوع المحفظة');
+                    return;
+                }
+                if (!walletNumber) {
+                    alert('❌ من فضلك ادخل رقم المحفظة');
+                    return;
+                }
+            }
+            else if (paymentMethod.value === 'حساب بنكي') {
+                const bankName = document.getElementById('bankName').value.trim();
+                const accountNumber = document.getElementById('accountNumber').value.trim();
+                
+                if (!bankName) {
+                    alert('❌ من فضلك ادخل اسم البنك');
+                    return;
+                }
+                if (!accountNumber) {
+                    alert('❌ من فضلك ادخل رقم الحساب');
+                    return;
+                }
+            }
+            else if (paymentMethod.value === 'انستا باي') {
+                const instapayName = document.getElementById('instapayName').value.trim();
+                const instapayPhone = document.getElementById('instapayPhone').value.trim();
+                
+                if (!instapayName) {
+                    alert('❌ من فضلك ادخل الاسم');
+                    return;
+                }
+                if (!instapayPhone) {
+                    alert('❌ من فضلك ادخل رقم الهاتف');
+                    return;
+                }
+            }
+            
+            // جمع البيانات
+            const phone2 = document.getElementById('phone2').value.trim();
+            
+            // جمع أنواع الشحنات
+            const shipmentTypes = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                shipmentTypes.push(cb.value);
+            });
+            
+            const monthlyShipments = document.querySelector('input[name="shipments"]:checked')?.value || 'لم يحدد';
+            const heardAbout = document.querySelector('input[name="heardAbout"]:checked')?.value || 'لم يحدد';
+            
+            // تكوين رسالة واتساب
+            let message = `🔔 *طلب تسجيل عميل جديد - صقر اكسبريس*\n\n`;
+            message += `👤 *الاسم:* ${fullName}\n`;
+            message += `📱 *الهاتف 1:* ${phone1}\n`;
+            if (phone2) message += `📞 *الهاتف 2:* ${phone2}\n`;
+            message += `🏢 *البيزنس:* ${businessName}\n`;
+            message += `📍 *المحافظة:* ${governorate}\n`;
+            message += `📍 *المنطقة:* ${district}\n`;
+            message += `🏠 *العنوان:* ${address}\n`;
+            message += `📦 *نوع الشحنات:* ${shipmentTypes.join('، ') || 'لم يحدد'}\n`;
+            message += `📊 *متوسط الشحنات:* ${monthlyShipments}\n\n`;
+            
+            message += `💰 *طريقة التحصيل:* ${paymentMethod.value}\n`;
+            
+            // إضافة تفاصيل التحصيل
+            if (paymentMethod.value === 'محفظة الكترونية') {
+                const walletType = document.querySelector('input[name="walletType"]:checked').value;
+                const walletNumber = document.getElementById('walletNumber').value.trim();
+                message += `📱 *نوع المحفظة:* ${walletType}\n`;
+                message += `🔢 *رقم المحفظة:* ${walletNumber}\n`;
+            }
+            else if (paymentMethod.value === 'حساب بنكي') {
+                const bankName = document.getElementById('bankName').value.trim();
+                const accountNumber = document.getElementById('accountNumber').value.trim();
+                message += `🏦 *اسم البنك:* ${bankName}\n`;
+                message += `🔢 *رقم الحساب:* ${accountNumber}\n`;
+            }
+            else if (paymentMethod.value === 'انستا باي') {
+                const instapayName = document.getElementById('instapayName').value.trim();
+                const instapayPhone = document.getElementById('instapayPhone').value.trim();
+                message += `👤 *الاسم:* ${instapayName}\n`;
+                message += `📱 *رقم الهاتف:* ${instapayPhone}\n`;
+            }
+            
+            message += `\n🔍 *المصدر:* ${heardAbout}\n`;
+            message += `\n✨ شكراً لثقتكم في صقر اكسبريس`;
+            
+            // ترميز الرسالة وإرسالها إلى الرقم المطلوب
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/201030963168?text=${encodedMessage}`;
+            
+            // فتح واتساب في نافذة جديدة
+            window.open(whatsappUrl, '_blank');
+            
+            // إظهار رسالة النجاح
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // إعادة تعيين النموذج
+            document.getElementById('registrationForm').reset();
+            
+            // إخفاء تفاصيل الدفع
+            document.getElementById('walletDetails').classList.remove('show');
+            document.getElementById('bankDetails').classList.remove('show');
+            document.getElementById('instapayDetails').classList.remove('show');
+            
+            // إخفاء رسالة النجاح بعد 5 ثواني
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+            
+            // تمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // منع إدخال حروف في حقول الهاتف
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        });
+    </script>
+</body>
+</html>
